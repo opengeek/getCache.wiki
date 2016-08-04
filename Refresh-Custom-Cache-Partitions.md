@@ -6,16 +6,12 @@ First, create a new Menu in the tree at System --> Actions in the MODX Manager. 
 
 ```javascript
 var topic = '/getcache/cache/partition/refresh/global_cache/';
-if (this.console == null || this.console == undefined) {
-    this.console = MODx.load({
-       xtype: 'modx-console'
-       ,register: 'mgr'
-       ,topic: topic
-       ,show_filename: 0
-    });
-} else {
-    this.console.setRegister('mgr', topic);
-}
+this.console = MODx.load({
+    xtype: 'modx-console'
+    ,register: 'mgr'
+    ,topic: topic
+    ,show_filename: 0
+});
 this.console.show(Ext.getBody());
 
 MODx.Ajax.request({
@@ -24,6 +20,7 @@ MODx.Ajax.request({
     ,listeners: {
         'success':{fn:function() {
             this.console.fireEvent('complete');
+            this.console = null;
         },scope:this}
     }
 });
